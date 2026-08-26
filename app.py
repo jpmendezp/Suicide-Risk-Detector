@@ -1,4 +1,5 @@
 import streamlit as st
+import numpy as np
 import joblib
 import re
 import spacy
@@ -52,8 +53,7 @@ def analyze_text(text_input):
         # Fallback for models without predict_proba
         input_data = vectorized_text.toarray()
         pred_raw = model.predict(input_data)
-        suicide_prob = float(pred_raw[0]) # Convert single prediction to float
-
+        suicide_prob = float(np.array(pred_raw).flatten()[0])
     # Retorna la probabilidad y una razón genérica
     return suicide_prob, "Standard ML Model"
 
